@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boss 打招呼助手</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Boss 打招呼助手</h1>
+          <p>保存简历和偏好后，在 Boss 岗位页先分析匹配点，再生成开场白。</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <label class="label" for="resumeText">我的简历文本</label>
+        <textarea id="resumeText" rows="9" placeholder="粘贴你的简历、项目经历、技能关键词。内容越具体，生成越贴合。"></textarea>
+      </section>
+
+      <section class="section">
+        <label class="label" for="strengths">想重点突出</label>
+        <textarea id="strengths" rows="3" placeholder="例如：React、B 端后台、数据看板、从 0 到 1、独立负责项目。可用逗号或换行分隔。"></textarea>
+      </section>
+
+      <div class="settings-row">
+        <section class="section">
+          <label class="label" for="tone">语气</label>
+          <select id="tone">
+            <option value="professional">专业简洁</option>
+            <option value="warm">真诚热情</option>
+            <option value="direct">直接高效</option>
+            <option value="confident">自信结果导向</option>
+          </select>
+        </section>
+
+        <section class="section">
+          <label class="label" for="maxGreetingLength">每条字数上限</label>
+          <input id="maxGreetingLength" type="number" min="60" max="180" step="10" placeholder="110">
+        </section>
+      </div>
+
+      <section class="section">
+        <label class="label" for="avoidWords">避免使用</label>
+        <input id="avoidWords" type="text" placeholder="例如：贵司、非常、十分、完美匹配">
+      </section>
+
+      <section class="section">
+        <label class="check">
+          <input id="useAi" type="checkbox">
+          <span>使用 AI 生成</span>
+        </label>
+        <div class="api-grid" id="apiFields">
+          <label>
+            <span>Endpoint</span>
+            <input id="aiEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions">
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="aiModel" type="text" placeholder="gpt-4.1-mini">
+          </label>
+          <label>
+            <span>API Key</span>
+            <input id="aiApiKey" type="password" placeholder="sk-...">
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="status"></span>
+        <button id="saveButton" type="button">保存</button>
+      </footer>
+    </main>
+    <script src="./popup.js"></script>
+  </body>
+</html>

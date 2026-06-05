@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Boss JD 简历打招呼助手",
+  "description": "结合 Boss 直聘岗位 JD 和个人简历，生成定制化打招呼话术。",
+  "version": "0.2.0",
+  "permissions": ["activeTab", "clipboardWrite", "storage"],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "https://*.zhipin.com/*",
+    "http://localhost/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Boss 打招呼助手",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/*", "https://*.zhipin.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/popup.html"
+}

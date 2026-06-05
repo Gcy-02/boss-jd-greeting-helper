@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f8f7;
+  color: #152420;
+}
+
+body {
+  min-width: 360px;
+  margin: 0;
+  background: #f5f8f7;
+}
+
+.app {
+  width: min(680px, 100vw);
+  padding: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+p {
+  margin: 6px 0 0;
+  color: #60726c;
+  font-size: 13px;
+}
+
+.section {
+  margin-bottom: 14px;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  gap: 12px;
+}
+
+.label,
+.api-grid span {
+  display: block;
+  margin-bottom: 6px;
+  color: #334842;
+  font-weight: 650;
+  font-size: 13px;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
+  border: 1px solid #cbdad6;
+  border-radius: 7px;
+  background: #fff;
+  color: #14231f;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  padding: 10px;
+}
+
+input,
+select {
+  height: 36px;
+  padding: 0 10px;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: #176b5f;
+  box-shadow: 0 0 0 3px rgba(23, 107, 95, 0.12);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #243832;
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+}
+
+.api-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.api-grid[hidden] {
+  display: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+#status {
+  min-height: 18px;
+  color: #60726c;
+  font-size: 12px;
+}
+
+button {
+  min-width: 86px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: #176b5f;
+  color: #fff;
+  cursor: pointer;
+  font: 650 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button:hover {
+  background: #11574d;
+}
+
+@media (max-width: 430px) {
+  .settings-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
